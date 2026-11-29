@@ -25,7 +25,7 @@ Plain HTML and CSS, no build step: edit, commit, push, and Pages republishes in 
 | `app-ads.txt` | AdMob's authorised-seller line for publisher `pub-1197327241056126`. Must stay at the site root |
 
 Game folders today: `rise-and-bake`, `wobble-shot-league`, `hazard-pay`, `crash-courier`, `bistro-bash`,
-`overload`, `soccer-apocalypse` and `santa-christmas-rebuilt` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
+`overload`, `soccer-apocalypse`, `santa-christmas-rebuilt` and `santas-xmas-sleigh-evolve` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
 project, OVERLOAD's by `Docs/OVERLOAD/Store/make_store_assets.py` in the Cube Merger project, Soccer Apocalypse's by
 `Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project, Santa's from the store art that
 `Docs/Art/Store/fit_store_art.py` makes in the Santa project).
@@ -38,6 +38,10 @@ empty `id="cube-4096"` anchor inside the OVERLOAD heading, because the build pub
 anchor; the privacy note ends with what those earlier versions did. OVERLOAD is a portrait game: its page puts its
 screenshots in 9:16 tiles with a small style block in its own `index.html` (the shared CSS is unchanged). Until
 1.0.4 is live on Play its page and card say "Coming soon" with empty store links.
+**Santa's Xmas Sleigh Evolve** (slug `santas-xmas-sleigh-evolve`) is a Christmas launch-and-flight game for Android
+(package `com.MozmaGames.santa.xmas.sleigh.evolve.reindeer.evolution.christmas`), coming soon: its page and card say
+"Coming soon" with empty store links; what to fill in at launch is in a comment at the top of its page. Its pictures come
+from `Tools/Textures/make_site_art.py` in the Santa Sledge Evolve project. It is portrait: 9:16 screenshot tiles.
 **Santa: A Christmas Rebuilt** (slug `santa-christmas-rebuilt`) is a cosy 3D builder for Android, coming soon and the
 game in the home page's featured banner. Its Google Play app ID is not final yet, so its page and card say "Coming soon"
 with empty store links; what to fill in at launch is in a comment at the top of its page. Its banner has
