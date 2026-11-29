@@ -120,3 +120,98 @@
     startX = null;
   });
 })();
+
+// ---------- motion ----------
+// The top bar firms up once the page scrolls, sections and cards rise in as they come into
+// view, and <a class="featured snow"> gets gently falling snow. Nothing moves for visitors
+// who ask for reduced motion (site.css switches the rest off for them too).
+(function () {
+  "use strict";
+  var bar = document.querySelector(".bar");
+  if (bar) {
+    var ticking = false;
+    var update = function () { bar.classList.toggle("scrolled", window.scrollY > 8); ticking = false; };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return;
+
+  // ---------- reveal on scroll ----------
+  var targets = document.querySelectorAll(
+    ".section > .wrap > h2, .section > .wrap > .eyebrow, .featured, .card, .trailer, " +
+    ".about > div > *, .pillar, .about-game > div > :not(.features), .features li, .facts, .shots a");
+  var reveal = new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty("--d", Math.min(n++, 6) * 90 + "ms");
+      e.target.classList.add("in");
+      reveal.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  targets.forEach(function (el) {
+    if (el.closest(".studio-hero, .game-hero")) return;
+    el.classList.add("reveal");
+    reveal.observe(el);
+  });
+
+  // ---------- snow on the featured banner ----------
+  document.querySelectorAll(".featured.snow").forEach(function (banner) {
+    var canvas = document.createElement("canvas");
+    canvas.className = "snowfall";
+    canvas.setAttribute("aria-hidden", "true");
+    banner.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var flakes = [], w = 0, h = 0, ratio = 1, running = false, onScreen = false, last = 0;
+
+    function size() {
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = banner.clientWidth; h = banner.clientHeight;
+      canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+      var want = Math.round(Math.min(110, Math.max(30, w / 11)));
+      while (flakes.length < want) flakes.push(flake(true));
+      flakes.length = want;
+    }
+    function flake(anywhere) {
+      var r = Math.random() * 2.2 + 0.8;
+      return {
+        x: Math.random() * w, y: anywhere ? Math.random() * h : -6,
+        r: r, vy: 14 + r * 12 + Math.random() * 10, drift: Math.random() * Math.PI * 2,
+        sway: 6 + Math.random() * 14, a: 0.45 + Math.random() * 0.5
+      };
+    }
+    function frame(t) {
+      if (!running) return;
+      var dt = Math.min((t - (last || t)) / 1000, 0.05); last = t;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.vy * dt; f.drift += dt * 0.8;
+        var x = f.x + Math.sin(f.drift) * f.sway;
+        if (f.y > h + 6) { flakes[i] = flake(false); continue; }
+        ctx.globalAlpha = f.a;
+        ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff"; ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    function toggle() {
+      var go = onScreen && !document.hidden;
+      if (go && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+      if (!go) running = false;
+    }
+    size();
+    if ("ResizeObserver" in window) new ResizeObserver(size).observe(banner);
+    else window.addEventListener("resize", size);
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[entries.length - 1].isIntersecting; toggle();
+    }).observe(banner);
+    document.addEventListener("visibilitychange", toggle);
+  });
+})();

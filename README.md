@@ -19,15 +19,16 @@ Plain HTML and CSS, no build step: edit, commit, push, and Pages republishes in 
 | `privacy-policy.html` | One privacy policy for **every** title. Each game has a note under "Game-specific notes" with `id="<slug>"` |
 | `terms-of-service.html` | One set of terms for **every** title. Each game has a short note under "Game-specific notes" with `id="<slug>"`, which gives it its own link for Play Console |
 | `assets/site.css` | The whole look, shared by every page. Game pages re-colour it with variables, never by editing this file |
-| `assets/site.js` | Store buttons, trailer and screenshot viewer, driven entirely by the HTML |
+| `assets/site.js` | Store buttons, trailer and screenshot viewer, driven entirely by the HTML; also the motion (top bar on scroll, reveal on scroll, snow on a `featured snow` banner), all off for visitors who ask for reduced motion |
 | `assets/` (images) | Studio favicon, stacked logo, link-preview picture |
 | `mozma-games.webp` | The wide studio logo (top bar and footer) |
 | `app-ads.txt` | AdMob's authorised-seller line for publisher `pub-1197327241056126`. Must stay at the site root |
 
 Game folders today: `rise-and-bake`, `wobble-shot-league`, `hazard-pay`, `crash-courier`, `bistro-bash`,
-`overload` and `soccer-apocalypse` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
+`overload`, `soccer-apocalypse` and `santa-christmas-rebuilt` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
 project, OVERLOAD's by `Docs/OVERLOAD/Store/make_store_assets.py` in the Cube Merger project, Soccer Apocalypse's by
-`Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project).
+`Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project, Santa's from the store art that
+`Docs/Art/Store/fit_store_art.py` makes in the Santa project).
 **Soccer Apocalypse: Zombie Football Survival** (slug `soccer-apocalypse`) is a rebuilt game shipping as 2.0.0 on the
 existing Google Play listing (package `com.Tempest.Games.Soccer.Apocalypse.Zombie.Football.Survival`). Until 2.0.0 is
 live its page and card say "Coming soon" with empty store links; the link to paste is in a comment at the top of its page.
@@ -37,6 +38,10 @@ empty `id="cube-4096"` anchor inside the OVERLOAD heading, because the build pub
 anchor; the privacy note ends with what those earlier versions did. OVERLOAD is a portrait game: its page puts its
 screenshots in 9:16 tiles with a small style block in its own `index.html` (the shared CSS is unchanged). Until
 1.0.4 is live on Play its page and card say "Coming soon" with empty store links.
+**Santa: A Christmas Rebuilt** (slug `santa-christmas-rebuilt`) is a cosy 3D builder for Android, coming soon and the
+game in the home page's featured banner. Its Google Play app ID is not final yet, so its page and card say "Coming soon"
+with empty store links; what to fill in at launch is in a comment at the top of its page. Its banner has
+`class="featured snow"`, which adds falling snow (remove `snow` when another game takes the spotlight).
 
 ## Adding a game
 
