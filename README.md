@@ -61,7 +61,7 @@ with empty store links; what to fill in at launch is in a comment at the top of 
    inside `.art` until launch.
 6. **Spotlight it** (optional): the "featured" banner on `index.html` shows one game. Change its
    link, `keyart.webp`, `logo.webp`, sentence, eyebrow text and the three colours in its `style`.
-7. **Privacy**: add `<h3 id="<slug>">Game name</h3><p>...</p>` under "9. Game-specific notes" in
+7. **Privacy**: add `<h3 id="<slug>">Game name</h3><p>...</p>` under "14. Game-specific notes" in
    `privacy-policy.html`, saying exactly what the game uses (ad network and formats, in-app
    purchases, analytics, or "the game itself collects nothing"). If it uses a service the policy
    doesn't describe yet (another ad network or analytics provider, sign-in, cloud saves,
