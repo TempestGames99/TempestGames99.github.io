@@ -261,7 +261,10 @@ decor) are processed by <strong>Google Play Billing</strong>: payment details st
 receives confirmation of what was bought so it can deliver it. The game also uses
 <a href="#analytics">Unity's in-app purchasing services</a>, which report purchase events with device information and
 identifiers to Unity. At first launch the game asks for your birth year once and keeps only an age group on your
-device (never the year). It sends no gameplay statistics. Progress, purchases and settings are saved on your device;
+device (never the year). Players 13 and over who say yes to statistics (asked once; Settings changes it) send gameplay
+events to <a href="#analytics">GameAnalytics</a> to see how players progress (the first minutes, story missions started and
+finished, buildings, helpers and upgrades, rewarded ads offered and watched, ad breaks and what each ad earned, gems gained
+and spent, and purchases made with their price); players under 13, or who did not give an age, send none. Progress, purchases and settings are saved on your device;
 uninstalling the game deletes them.</p>
 
 <h2 id="website">10. This website</h2>
