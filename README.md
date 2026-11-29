@@ -29,8 +29,8 @@ Game folders today: `rise-and-bake`, `wobble-shot-league`, `hazard-pay`, `crash-
 project, OVERLOAD's by `Docs/OVERLOAD/Store/make_store_assets.py` in the Cube Merger project, Soccer Apocalypse's by
 `Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project, Santa's from the store art that
 `Docs/Art/Store/fit_store_art.py` makes in the Santa project).
-**Soccer Apocalypse: Zombie Football Survival** (slug `soccer-apocalypse`) is a rebuilt game shipping as 2.0.0 on the
-existing Google Play listing (package `com.Tempest.Games.Soccer.Apocalypse.Zombie.Football.Survival`). Until 2.0.0 is
+**Soccer Apocalypse: Zombie Football Survival** (slug `soccer-apocalypse`) is a rebuilt game shipping as 1.1.5 on the
+existing Google Play listing (package `com.Tempest.Games.Soccer.Apocalypse.Zombie.Football.Survival`). Until 1.1.5 is
 live its page and card say "Coming soon" with empty store links; the link to paste is in a comment at the top of its page.
 **OVERLOAD: The Merge Engine** (slug `overload`) is the game on the Google Play listing that was first published
 under another name (package `com.TempestGames.CubeMerge4096ChainMergeGame`). Its privacy and terms notes keep an
