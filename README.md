@@ -30,14 +30,14 @@ project, OVERLOAD's by `Docs/OVERLOAD/Store/make_store_assets.py` in the Cube Me
 `Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project, Santa's from the store art that
 `Docs/Art/Store/fit_store_art.py` makes in the Santa project).
 **Soccer Apocalypse: Zombie Football Survival** (slug `soccer-apocalypse`) is a rebuilt game shipping as 1.1.5 on the
-existing Google Play listing (package `com.Tempest.Games.Soccer.Apocalypse.Zombie.Football.Survival`). Until 1.1.5 is
-live its page and card say "Coming soon" with empty store links; the link to paste is in a comment at the top of its page.
+existing Google Play listing (package `com.Tempest.Games.Soccer.Apocalypse.Zombie.Football.Survival`), live since
+November 2026: its page and card say "Out now".
 **OVERLOAD: The Merge Engine** (slug `overload`) is the game on the Google Play listing that was first published
 under another name (package `com.TempestGames.CubeMerge4096ChainMergeGame`). Its privacy and terms notes keep an
 empty `id="cube-4096"` anchor inside the OVERLOAD heading, because the build published before 1.0.4 links to that
 anchor; the privacy note ends with what those earlier versions did. OVERLOAD is a portrait game: its page puts its
-screenshots in 9:16 tiles with a small style block in its own `index.html` (the shared CSS is unchanged). Until
-1.0.4 is live on Play its page and card say "Coming soon" with empty store links.
+screenshots in 9:16 tiles with a small style block in its own `index.html` (the shared CSS is unchanged). 1.0.4 has
+been live on Play since November 2026: its page and card say "Out now".
 **Santa's Xmas Sleigh Evolve** (slug `santas-xmas-sleigh-evolve`) is a Christmas launch-and-flight game for Android
 (package `com.MozmaGames.santa.xmas.sleigh.evolve.reindeer.evolution.christmas`), coming soon: its page and card say
 "Coming soon" with empty store links; what to fill in at launch is in a comment at the top of its page. Its pictures come
