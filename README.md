@@ -25,7 +25,7 @@ Plain HTML and CSS, no build step: edit, commit, push, and Pages republishes in 
 | `app-ads.txt` | AdMob's authorised-seller line for publisher `pub-1197327241056126`. Must stay at the site root |
 
 Game folders today: `rise-and-bake`, `wobble-shot-league`, `hazard-pay`, `crash-courier`, `bistro-bash`,
-`overload`, `soccer-apocalypse`, `santa-christmas-rebuilt` and `santas-xmas-sleigh-evolve` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
+`overload`, `soccer-apocalypse`, `santa-christmas-rebuilt`, `santas-xmas-sleigh-evolve` and `wreckline` (all complete; Bistro Bash's pictures are made by `ArtSource/Tools/make_site.py` in the Bistro Bash
 project, OVERLOAD's by `Docs/OVERLOAD/Store/make_store_assets.py` in the Cube Merger project, Soccer Apocalypse's by
 `Tools/StoreListing/make_site_assets.py` in the Soccer Apocalypse project, Santa's from the store art that
 `Docs/Art/Store/fit_store_art.py` makes in the Santa project).
@@ -46,6 +46,11 @@ from `Tools/Textures/make_site_art.py` in the Santa Sledge Evolve project. It is
 game in the home page's featured banner. Its Google Play app ID is not final yet, so its page and card say "Coming soon"
 with empty store links; what to fill in at launch is in a comment at the top of its page. Its banner has
 `class="featured snow"`, which adds falling snow (remove `snow` when another game takes the spotlight).
+**Wreckline** (slug `wreckline`) is a one-button troll physics racer for Android (package `com.MozmaGames.wreckline`),
+coming soon: its page and card say "Coming soon" with empty store links; what to fill in at launch is in a comment at
+the top of its page. Its pictures were made with Pillow from the Wreckline project's `art/play/generated/` key art,
+`src/assets/branding/wreckline-logo.webp` and `store/android/play/` (icon and screenshots). It is the first game whose
+privacy note uses Google Play Games Services, described in the policy's section 2 (`id="play-games"`).
 
 ## Adding a game
 
