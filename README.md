@@ -39,18 +39,20 @@ anchor; the privacy note ends with what those earlier versions did. OVERLOAD is 
 screenshots in 9:16 tiles with a small style block in its own `index.html` (the shared CSS is unchanged). 1.0.4 has
 been live on Play since November 2026: its page and card say "Out now".
 **Santa's Xmas Sleigh Evolve** (slug `santas-xmas-sleigh-evolve`) is a Christmas launch-and-flight game for Android
-(package `com.MozmaGames.santa.xmas.sleigh.evolve.reindeer.evolution.christmas`), coming soon: its page and card say
-"Coming soon" with empty store links; what to fill in at launch is in a comment at the top of its page. Its pictures come
+(package `com.MozmaGames.santa.xmas.sleigh.evolve.reindeer.evolution.christmas`), on Google Play since
+November 2026: its page and card say "Out now". Its pictures come
 from `Tools/Textures/make_site_art.py` in the Santa Sledge Evolve project. It is portrait: 9:16 screenshot tiles.
-**Santa: A Christmas Rebuilt** (slug `santa-christmas-rebuilt`) is a cosy 3D builder for Android, coming soon and the
-game in the home page's featured banner. Its Google Play app ID is not final yet, so its page and card say "Coming soon"
-with empty store links; what to fill in at launch is in a comment at the top of its page. Its banner has
+**Santa: Christmas Simulator** (slug `santa-christmas-rebuilt`; first called Santa: A Christmas Rebuilt, which its logo and
+its privacy and terms notes still say) is a cosy 3D builder for Android (package
+`com.mozma.games.santa.claus.christmas.rebuilt`), on Google Play since November 2026 and the game in the home page's
+featured banner. Its banner has
 `class="featured snow"`, which adds falling snow (remove `snow` when another game takes the spotlight).
-**Wreckline** (slug `wreckline`) is a one-button troll physics racer for Android (package `com.MozmaGames.wreckline`),
-coming soon: its page and card say "Coming soon" with empty store links; what to fill in at launch is in a comment at
-the top of its page. Its pictures were made with Pillow from the Wreckline project's `art/play/generated/` key art,
+**Wreckline** (slug `wreckline`) is a two-pedal troll physics racer for Android (package `com.MozmaGames.wreckline`), on
+Google Play since December 2026. Its pictures were made with Pillow from the Wreckline project's `art/play/generated/` key art,
 `src/assets/branding/wreckline-logo.webp` and `store/android/play/` (icon and screenshots). It is the first game whose
 privacy note uses Google Play Games Services, described in the policy's section 2 (`id="play-games"`).
+**Ankhamon Deck** (slug `ankhamon-deck`) is on Google Play since December 2026 as "Ankhamon: Card Battler Offline" (package
+`com.mozma.games.ankhamon`). The site keeps the name Ankhamon Deck, the owner's choice.
 
 ## Adding a game
 
@@ -79,7 +81,8 @@ privacy note uses Google Play Games Services, described in the policy's section 
    multiplayer, subscriptions, things players create). Then change the "Effective" date. The link
    for the game's Play Console trader confirmation is
    `https://tempestgames99.github.io/terms-of-service.html#<slug>`.
-9. Add the game's name to the `<meta name="description">` of `index.html`.
+9. **Search engines**: add the page to `sitemap.xml`, and link to it from one or two related games ("More from Mozma
+   Games" near the end of their pages). See "For Google Search" below.
 10. **Check it locally**, then **commit and push**.
 
 ## Filling in a game page
@@ -102,9 +105,22 @@ bring over what's missing. Only title, pitch and icon are required; empty parts 
 | Screenshots | `<div class="shots">` | `<a href="shots/NN.webp"><img src="shots/NN.webp" alt="Caption"></a>` per shot; first shows big |
 | Link preview | `<meta property="og:image">` | Full URL of `share.jpg` |
 
-**When a game goes live:** set `data-status=""`, paste the store link into both buttons and the
+**When a game goes live:** set `data-status=""`, paste the tagged store link (see below) into both buttons and the
 trailer into `data-youtube`, change "Coming soon" (page chips, home card, featured banner) to
 "Out now" or remove it, and put the release date in the facts box.
+
+## For Google Search
+
+- `<title>`: the game's Google Play name, then the kind of game people search for, under 60 characters.
+  `<meta name="description">`: under 160 characters, true, and saying what kind of game it is.
+- `<link rel="canonical">` is the page's own address. The `application/ld+json` block repeats facts shown on the page:
+  keep its name, description and store link in step with it, and never put ratings or reviews in it.
+- Store buttons carry a tag so Play Console can count installs from this site: add
+  `&amp;referrer=utm_source%3Dsite%26utm_medium%3Dweb%26utm_campaign%3Dgamepage` after the app id.
+- `sitemap.xml` lists every page; `robots.txt` points to it.
+- Check with `python "D:/Personal Projects/Tempest-Playbooks/aso/tools/site_check.py" . --base https://tempestgames99.github.io`.
+- `games/rise-and-bake/` was left exactly as it was in December 2026: the game has steady players, so its page changes only
+  when the owner says so.
 
 ## Pictures
 
