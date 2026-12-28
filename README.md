@@ -54,6 +54,10 @@ privacy note uses Google Play Games Services, described in the policy's section 
 **Ankhamon Deck** (slug `ankhamon-deck`) is on Google Play since December 2026 as "Ankhamon: Card Battler Offline" (package
 `com.mozma.games.ankhamon`). The site keeps the name Ankhamon Deck, the owner's choice.
 
+**Six new games, not out yet** (slugs `juniper-hill`, `last-whistle`, `tailwick`, `millbend`, `lolas-corner`, `lantern-bay`):
+pages, cards, privacy and terms notes added 28 December 2026, all "Coming soon". Pictures come from `StudioPipeline/release/pictures/`
+and each project's store screenshots. Juniper Hill has no screenshots yet. When one goes live, add its store link.
+
 ## Adding a game
 
 1. **Pick a slug**: the name in lowercase with dashes, e.g. `rise-and-bake`. It becomes the page's
